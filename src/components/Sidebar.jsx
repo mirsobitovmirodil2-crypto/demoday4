@@ -1,8 +1,12 @@
 import {
   Activity,
   Apple,
+  BookOpen,
+  Calculator,
+  CalendarDays,
   Dumbbell,
   Flame,
+  GitCompare,
   Home,
   Moon,
   Sun,
@@ -19,6 +23,13 @@ const NAV_ITEMS = [
   { to: '/nutrition', label: 'Nutrition', icon: Apple },
   { to: '/progress', label: 'Progress', icon: TrendingUp },
   { to: '/profile', label: 'Profile', icon: User },
+];
+
+const NAV_TOOLS = [
+  { to: '/calorie-calculator', label: 'Calorie Calculator', icon: Calculator },
+  { to: '/food-database', label: 'Food Database', icon: BookOpen },
+  { to: '/food-comparison', label: 'Food Comparison', icon: GitCompare },
+  { to: '/meal-planner', label: 'Meal Planner', icon: CalendarDays },
 ];
 
 export default function Sidebar({ isOpen, onClose }) {
@@ -54,22 +65,59 @@ export default function Sidebar({ isOpen, onClose }) {
             </button>
           </div>
 
-          <nav className="nav-list" aria-label="Asosiy navigatsiya">
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.end}
-                  onClick={onClose}
-                  className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
-                >
-                  <Icon size={19} />
-                  <span>{item.label}</span>
-                </NavLink>
-              );
-            })}
+          <nav aria-label="Asosiy navigatsiya">
+            <div
+              style={{
+                fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.08em',
+                color: 'var(--text-muted)', padding: '0 10px 6px',
+                textTransform: 'uppercase',
+              }}
+            >
+              Asosiy
+            </div>
+            <div className="nav-list" style={{ marginBottom: 16 }}>
+              {NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.end}
+                    onClick={onClose}
+                    className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
+                  >
+                    <Icon size={19} />
+                    <span>{item.label}</span>
+                  </NavLink>
+                );
+              })}
+            </div>
+
+            <div
+              style={{
+                fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.08em',
+                color: 'var(--text-muted)', padding: '0 10px 6px',
+                textTransform: 'uppercase',
+              }}
+            >
+              Oziq-ovqat
+            </div>
+            <div className="nav-list">
+              {NAV_TOOLS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    onClick={onClose}
+                    className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
+                  >
+                    <Icon size={19} />
+                    <span>{item.label}</span>
+                  </NavLink>
+                );
+              })}
+            </div>
           </nav>
         </div>
 
