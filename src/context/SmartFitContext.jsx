@@ -23,10 +23,27 @@ const getDefaultState = () => ({
   streakDays: 7,
 });
 
+function getTelegramUserName() {
+  try {
+    const user = window.Telegram?.WebApp?.initDataUnsafe?.user;
+    if (!user) return null;
+    const fullName = [user.first_name, user.last_name].filter(Boolean).join(' ').trim();
+    return fullName || user.username || null;
+  } catch {
+    return null;
+  }
+}
+
 function loadStoredState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return getDefaultState();
+    if (!raw) {
+      const defaults = getDefaultState();
+      const tgName = getTelegramUserName();
+      return tgName
+        ? { ...defaults, profile: { ...defaults.profile, name: tgName } }
+        : defaults;
+    }
     const parsed = JSON.parse(raw);
     const defaults = getDefaultState();
     return {
@@ -69,9 +86,19 @@ export function SmartFitProvider({ children }) {
     }
   }, [state]);
 
-  // Apply theme attribute to document root
+  // Apply theme attribute to document root and sync Telegram Mini App chrome
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', state.theme);
+    try {
+      const tg = window.Telegram?.WebApp;
+      if (tg) {
+        const bg = state.theme === 'dark' ? '#101713' : '#f3f6f4';
+        tg.setHeaderColor?.(bg);
+        tg.setBackgroundColor?.(bg);
+      }
+    } catch {
+      // Ignore on unsupported Telegram client versions
+    }
   }, [state.theme]);
 
   const showToast = (message, type = 'success') => {
