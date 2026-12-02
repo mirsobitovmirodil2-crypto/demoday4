@@ -31,5 +31,6 @@ export default function App() {
         </Layout>
       </BrowserRouter>
     </SmartFitProvider>
+  
   );
 }
