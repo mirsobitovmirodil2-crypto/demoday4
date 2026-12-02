@@ -19,7 +19,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['api/**/*.js', 'demoday4-bot/api/**/*.js'],
+    files: ['api/**/*.js', 'demoday4-bot/api/**/*.js', 'scripts/**/*.mjs'],
     languageOptions: {
       globals: globals.node,
     },
