@@ -9,6 +9,7 @@ import {
   GitCompare,
   Home,
   Moon,
+  Send,
   Sun,
   TrendingUp,
   User,
@@ -16,6 +17,7 @@ import {
 } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { useSmartFit } from '../context/useSmartFit';
+import { handleOpenTelegramBot, TELEGRAM_BOT_URL } from '../utils/telegram';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home', icon: Home, end: true },
@@ -152,6 +154,24 @@ export default function Sidebar({ isOpen, onClose }) {
               <div className="progress-fill" style={{ width: `${stats.burnPercent}%` }} />
             </div>
           </div>
+
+          <a
+            href={TELEGRAM_BOT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary"
+            onClick={(e) => {
+              handleOpenTelegramBot(e);
+              onClose();
+            }}
+            style={{ width: '100%', justifyContent: 'space-between' }}
+          >
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+              <Send size={16} style={{ color: 'var(--info)' }} />
+              Telegram Bot
+            </span>
+            <span className="tag tag-info">@MIR_10_bot</span>
+          </a>
 
           <button
             type="button"

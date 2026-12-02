@@ -1,7 +1,8 @@
-import { Bell, CheckCheck, Menu, Moon, Search, Sun, Timer } from 'lucide-react';
+import { Bell, CheckCheck, Menu, Moon, Search, Send, Sun, Timer } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useSmartFit } from '../context/useSmartFit';
+import { handleOpenTelegramBot, TELEGRAM_BOT_URL } from '../utils/telegram';
 
 function formatClock(totalSeconds) {
   const mins = Math.floor(totalSeconds / 60);
@@ -61,6 +62,18 @@ export default function TopBar({ onOpenMenu }) {
       </div>
 
       <div className="topbar-actions">
+        <a
+          href={TELEGRAM_BOT_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="tg-bot-pill"
+          onClick={handleOpenTelegramBot}
+          title="Telegram botga o‘tish (@MIR_10_bot)"
+        >
+          <Send size={14} />
+          <span>Botga o‘tish</span>
+        </a>
+
         <button
           type="button"
           className="timer-pill"

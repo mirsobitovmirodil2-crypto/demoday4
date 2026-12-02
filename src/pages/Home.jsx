@@ -7,6 +7,7 @@ import {
   Flame,
   Play,
   Plus,
+  Send,
   Sparkles,
   Target,
 } from 'lucide-react';
@@ -25,6 +26,7 @@ import WaterTracker from '../components/WaterTracker';
 import WorkoutTimer from '../components/WorkoutTimer';
 import { useSmartFit } from '../context/useSmartFit';
 import { WEEKLY_ACTIVITY } from '../data/mockData';
+import { handleOpenTelegramBot, TELEGRAM_BOT_URL } from '../utils/telegram';
 
 export default function Home() {
   const {
@@ -87,6 +89,15 @@ export default function Home() {
         </div>
 
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <a
+            href={TELEGRAM_BOT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary"
+            onClick={handleOpenTelegramBot}
+          >
+            <Send size={16} style={{ color: 'var(--info)' }} /> Telegram botga o‘tish
+          </a>
           <button
             type="button"
             className="btn btn-secondary"
