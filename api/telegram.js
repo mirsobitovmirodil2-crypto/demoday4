@@ -3,6 +3,8 @@
 const TOKEN = process.env.BOT_TOKEN;
 const SECRET = process.env.WEBHOOK_SECRET;
 const ADMIN = process.env.ADMIN_USERNAME;
+const ADMIN_NAME = process.env.ADMIN_NAME || 'Mirsolih Mirsobitov';
+const ADMIN_PHONE = process.env.ADMIN_PHONE || '+998 97 740 60 67';
 const APP = (process.env.APP_URL || 'https://demoday4.vercel.app').replace(/\/$/, '');
 
 const tg = (method, body) =>
@@ -68,10 +70,19 @@ export default async function handler(req, res) {
       } else if (text.startsWith('/help') || text.startsWith('Yordam')) {
         await tg('sendMessage', { chat_id: chatId, text: HELP, reply_markup: keyboard });
       } else if (text.startsWith('Admin')) {
-        const reply = ADMIN
-          ? `Admin bilan bog'lanish: https://t.me/${ADMIN.replace('@', '')}`
-          : "Admin bilan bog'lanish ma'lumoti hali qo'shilmagan.";
-        await tg('sendMessage', { chat_id: chatId, text: reply, reply_markup: keyboard });
+        const lines = [
+          "Admin ma'lumotlari:",
+          `Ismi: ${ADMIN_NAME}`,
+          `Telefon raqami: ${ADMIN_PHONE}`,
+        ];
+        if (ADMIN) {
+          lines.push(`Telegram: https://t.me/${ADMIN.replace('@', '')}`);
+        }
+        await tg('sendMessage', {
+          chat_id: chatId,
+          text: lines.join('\n'),
+          reply_markup: keyboard,
+        });
       } else if (text) {
         await tg('sendMessage', {
           chat_id: chatId,
